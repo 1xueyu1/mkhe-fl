@@ -1,0 +1,582 @@
+===== RUN START 2026-04-17 08:20:26 case=baseline_14 clients=10 dataset=cifar10 strategy=momentum attempt=1/2 =====
+COMMAND=/root/miniconda3/envs/flower/bin/flwr run . local-simulation-10 --run-config 'ds="cifar10" st="momentum" mkhe-enabled=true mkhe-client-ids="" num-server-rounds=12 local-epochs=2 learning-rate=0.005 mkhe-backend-url="http://127.0.0.1:8082/api/v1" mkhe-logN=14 mkhe-param-profile="compat439" mkhe-q-levels=0 mkhe-scale-bits=52 mkhe-security-bits=128 mkhe-average-domain="ciphertext" mkhe-prune-inputs=false mkhe-prune-partial-inputs=false'
+RAY_TMPDIR=/tmp/flwr_ray_tmp_paramopt_c10/p009
+MKHE_BACKEND_URL=http://127.0.0.1:8082/api/v1
+Loading project configuration... 
+Success
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1776414027.720658  368408 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1776414027.777828  368408 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1776414028.889704  368408 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[92mINFO [0m:      服务端运行配置: dataset=cifar10 strategy=momentum mkhe_enabled=True rounds=12 logN=14 profile=compat439 q_levels=0 scale_bits=52 avg_domain=ciphertext
+[92mINFO [0m:      已关闭最佳轮次 checkpoint 保存，仅记录实验指标与日志
+[92mINFO [0m:      实验追踪已启动: experiment_id=exp-20260417-082031-3c1fd724
+[92mINFO [0m:      未提供 mkhe_client_ids，默认使用 client_0..client_9
+[92mINFO [0m:      MKHE 初始化完成: slots=8192, max_level=5, logN=None, q_levels=None, scale_bits=None, profile=None, registered_count=10
+[92mINFO [0m:      启动 MKHE 策略: dataset=cifar10, method=momentum, server_lr=1.0000, momentum_beta=0.9000, accum_steps=2, decrypt_mode=distributed
+[92mINFO [0m:      	├── Number of rounds: 12
+[92mINFO [0m:      	├── ArrayRecord (0.24 MB)
+[92mINFO [0m:      	├── ConfigRecord (train): {'lr': 0.005, 'mkhe-enabled': True, 'dataset': cifar10}
+[92mINFO [0m:      	├── ConfigRecord (evaluate): {'mkhe-enabled': True, 'dataset': cifar10}
+/root/miniconda3/envs/flower/lib/python3.10/site-packages/ray/_private/worker.py:2051: FutureWarning: Tip: In future versions of Ray, Ray will no longer override accelerator visible devices env var if num_gpus=0 or num_gpus=None (default). To enable this behavior and turn off this error message, set RAY_ACCEL_ENV_VAR_OVERRIDE_ON_ZERO=0
+  warnings.warn(
+[36m(pid=369871)[0m WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+[36m(pid=369871)[0m I0000 00:00:1776414034.866196  369871 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[36m(pid=369876)[0m I0000 00:00:1776414034.870165  369876 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+[36m(pid=369876)[0m To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+[92mINFO [0m:      [ROUND 0] 初始评估: {'accuracy': 0.1002, 'loss': 2.3057241349280635}
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 1/12]
+[92mINFO [0m:      configure_train: Sampled 10 nodes (out of 10)
+[92mINFO [0m:      	└──> 训练聚合指标: {'participant_count': 10, 'input_cipher_count': 88, 'output_cipher_count': 8, 'weight_count': 62006, 'avg_train_loss': 4.5432366327285765, 'client_train_ms': 2414.414072036743, 'client_encrypt_ms': 282.20574855804443, 'client_payload_bytes': 1008.0, 'aggregate_ms': 301.68986320495605, 'decrypt_ms': 554.8408031463623, 'central_decrypt_ms': 0.0, 'partial_decrypt_ms': 378.42512130737305, 'partial_decrypt_calls': 10.0, 'partial_decrypt_avg_ms': 37.842512130737305, 'final_decrypt_ms': 176.41568183898926, 'decrypt_mode_distributed': 1.0, 'server_update_ms': 0.0, 'encrypted_compute_ms': 856.5306663513184, 'upload_bytes': 125829120.0, 'download_bytes': 12582912.0, 'total_bytes': 138412032.0, 'estimated_cipher_ref_bytes': 150994944.0, 'cipher_memory_bytes': 150994944.0, 'key_memory_bytes': 11010048.0, 'secure_memory_bytes': 162004992.0, 'mkhe_round_ms': 856.5783500671387, 'aggregation_method_id': 2.0, 'agg_server_lr': 1.0, 'average_domain_plaintext': 0.0, 'prune_inputs_enabled': 0.0, 'prune_partial_inputs_enabled': 0.0, 'strategy_applied': 1.0, 'strategy_pending': 0.0, 'strategy_buffer_count': 0.0}
+[92mINFO [0m:      configure_evaluate: Sampled 10 nodes (out of 10)
+[92mINFO [0m:      aggregate_evaluate: Received 10 results and 0 failures
+[92mINFO [0m:      	└──> 联邦评估聚合指标: {'test_loss': 2.121364936232567, 'accuracy': 0.23700000000000002}
+[92mINFO [0m:      [ROUND 1] 评估: {'accuracy': 0.2411, 'loss': 2.1213564601125596}
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 2/12]
+[92mINFO [0m:      configure_train: Sampled 10 nodes (out of 10)
+[92mINFO [0m:      	└──> 训练聚合指标: {'participant_count': 10, 'input_cipher_count': 88, 'output_cipher_count': 8, 'weight_count': 62006, 'avg_train_loss': 3.996473106098175, 'client_train_ms': 2322.167205810547, 'client_encrypt_ms': 360.33239364624023, 'client_payload_bytes': 1008.0, 'aggregate_ms': 346.77791595458984, 'decrypt_ms': 560.267448425293, 'central_decrypt_ms': 0.0, 'partial_decrypt_ms': 394.68860626220703, 'partial_decrypt_calls': 10.0, 'partial_decrypt_avg_ms': 39.4688606262207, 'final_decrypt_ms': 165.57884216308594, 'decrypt_mode_distributed': 1.0, 'server_update_ms': 0.0, 'encrypted_compute_ms': 907.0453643798828, 'upload_bytes': 125829120.0, 'download_bytes': 12582912.0, 'total_bytes': 138412032.0, 'estimated_cipher_ref_bytes': 150994944.0, 'cipher_memory_bytes': 150994944.0, 'key_memory_bytes': 11010048.0, 'secure_memory_bytes': 162004992.0, 'mkhe_round_ms': 907.0863723754883, 'aggregation_method_id': 2.0, 'agg_server_lr': 1.0, 'average_domain_plaintext': 0.0, 'prune_inputs_enabled': 0.0, 'prune_partial_inputs_enabled': 0.0, 'strategy_applied': 1.0, 'strategy_pending': 0.0, 'strategy_buffer_count': 0.0}
+[92mINFO [0m:      configure_evaluate: Sampled 10 nodes (out of 10)
+[92mINFO [0m:      aggregate_evaluate: Received 10 results and 0 failures
+[92mINFO [0m:      	└──> 联邦评估聚合指标: {'test_loss': 1.8543647542595865, 'accuracy': 0.32430000000000003}
+[92mINFO [0m:      [ROUND 2] 评估: {'accuracy': 0.3259, 'loss': 1.8422733318956592}
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 3/12]
+[92mINFO [0m:      configure_train: Sampled 10 nodes (out of 10)
+[36m(pid=gcs_server)[0m [2026-04-17 08:21:02,085 E 368455 368455] (gcs_server) gcs_server.cc:302: Failed to establish connection to the event+metrics exporter agent. Events and metrics will not be exported. Exporter agent status: RpcError: Running out of retries to initialize the metrics agent. rpc_code: 14
+[36m(pid=369874)[0m WARNING: All log messages before absl::InitializeLog() is called are written to STDERR[32m [repeated 17x across cluster] (Ray deduplicates logs by default. Set RAY_DEDUP_LOGS=0 to disable log deduplication, or see https://docs.ray.io/en/master/ray-observability/user-guides/configure-logging.html#log-deduplication for more options.)[0m
+[36m(pid=369874)[0m I0000 00:00:1776414036.640819  369874 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.[32m [repeated 17x across cluster][0m
+[36m(pid=369877)[0m I0000 00:00:1776414035.221967  369877 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.[32m [repeated 8x across cluster][0m
+[36m(pid=369877)[0m To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.[32m [repeated 8x across cluster][0m
+[33m(raylet)[0m [2026-04-17 08:21:02,944 E 368603 368603] (raylet) main.cc:975: Failed to establish connection to the metrics exporter agent. Metrics will not be exported. Exporter agent status: RpcError: Running out of retries to initialize the metrics agent. rpc_code: 14
+[2026-04-17 08:21:03,510 E 368408 368682] core_worker_process.cc:825: Failed to establish connection to the metrics exporter agent. Metrics will not be exported. Exporter agent status: RpcError: Running out of retries to initialize the metrics agent. rpc_code: 14
+[36m(ClientAppActor pid=369873)[0m [2026-04-17 08:21:04,161 E 369873 370113] core_worker_process.cc:825: Failed to establish connection to the metrics exporter agent. Metrics will not be exported. Exporter agent status: RpcError: Running out of retries to initialize the metrics agent. rpc_code: 14
+[92mINFO [0m:      	└──> 训练聚合指标: {'participant_count': 10, 'input_cipher_count': 88, 'output_cipher_count': 8, 'weight_count': 62006, 'avg_train_loss': 3.6012883464813235, 'client_train_ms': 2386.932134628296, 'client_encrypt_ms': 335.567307472229, 'client_payload_bytes': 1008.0, 'aggregate_ms': 305.16839027404785, 'decrypt_ms': 471.93169593811035, 'central_decrypt_ms': 0.0, 'partial_decrypt_ms': 321.6896057128906, 'partial_decrypt_calls': 10.0, 'partial_decrypt_avg_ms': 32.16896057128906, 'final_decrypt_ms': 150.24209022521973, 'decrypt_mode_distributed': 1.0, 'server_update_ms': 0.0, 'encrypted_compute_ms': 777.1000862121582, 'upload_bytes': 125829120.0, 'download_bytes': 12582912.0, 'total_bytes': 138412032.0, 'estimated_cipher_ref_bytes': 150994944.0, 'cipher_memory_bytes': 150994944.0, 'key_memory_bytes': 11010048.0, 'secure_memory_bytes': 162004992.0, 'mkhe_round_ms': 777.1446704864502, 'aggregation_method_id': 2.0, 'agg_server_lr': 1.0, 'average_domain_plaintext': 0.0, 'prune_inputs_enabled': 0.0, 'prune_partial_inputs_enabled': 0.0, 'strategy_applied': 1.0, 'strategy_pending': 0.0, 'strategy_buffer_count': 0.0}
+[92mINFO [0m:      configure_evaluate: Sampled 10 nodes (out of 10)
+[92mINFO [0m:      aggregate_evaluate: Received 10 results and 0 failures
+[92mINFO [0m:      	└──> 联邦评估聚合指标: {'test_loss': 1.6626659702509645, 'accuracy': 0.3949000000000001}
+[92mINFO [0m:      [ROUND 3] 评估: {'accuracy': 0.3976, 'loss': 1.6520703367040128}
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 4/12]
+[92mINFO [0m:      configure_train: Sampled 10 nodes (out of 10)
+[92mINFO [0m:      	└──> 训练聚合指标: {'participant_count': 10, 'input_cipher_count': 88, 'output_cipher_count': 8, 'weight_count': 62006, 'avg_train_loss': 3.290722003555298, 'client_train_ms': 2373.196315765381, 'client_encrypt_ms': 259.64949131011963, 'client_payload_bytes': 1008.0, 'aggregate_ms': 202.51035690307617, 'decrypt_ms': 463.22107315063477, 'central_decrypt_ms': 0.0, 'partial_decrypt_ms': 314.1293525695801, 'partial_decrypt_calls': 10.0, 'partial_decrypt_avg_ms': 31.412935256958008, 'final_decrypt_ms': 149.0917205810547, 'decrypt_mode_distributed': 1.0, 'server_update_ms': 0.0, 'encrypted_compute_ms': 665.7314300537109, 'upload_bytes': 125829120.0, 'download_bytes': 12582912.0, 'total_bytes': 138412032.0, 'estimated_cipher_ref_bytes': 150994944.0, 'cipher_memory_bytes': 150994944.0, 'key_memory_bytes': 11010048.0, 'secure_memory_bytes': 162004992.0, 'mkhe_round_ms': 665.7853126525879, 'aggregation_method_id': 2.0, 'agg_server_lr': 1.0, 'average_domain_plaintext': 0.0, 'prune_inputs_enabled': 0.0, 'prune_partial_inputs_enabled': 0.0, 'strategy_applied': 1.0, 'strategy_pending': 0.0, 'strategy_buffer_count': 0.0}
+[92mINFO [0m:      configure_evaluate: Sampled 10 nodes (out of 10)
+[92mINFO [0m:      aggregate_evaluate: Received 10 results and 0 failures
+[92mINFO [0m:      	└──> 联邦评估聚合指标: {'test_loss': 1.5340912085026503, 'accuracy': 0.4382}
+[92mINFO [0m:      [ROUND 4] 评估: {'accuracy': 0.4469, 'loss': 1.5251972977119157}
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 5/12]
+[92mINFO [0m:      configure_train: Sampled 10 nodes (out of 10)
+[92mINFO [0m:      	└──> 训练聚合指标: {'participant_count': 10, 'input_cipher_count': 88, 'output_cipher_count': 8, 'weight_count': 62006, 'avg_train_loss': 3.095000006484985, 'client_train_ms': 2406.3535690307617, 'client_encrypt_ms': 362.98701763153076, 'client_payload_bytes': 1008.0, 'aggregate_ms': 535.0239276885986, 'decrypt_ms': 729.1836738586426, 'central_decrypt_ms': 0.0, 'partial_decrypt_ms': 537.6014709472656, 'partial_decrypt_calls': 10.0, 'partial_decrypt_avg_ms': 53.76014709472656, 'final_decrypt_ms': 191.58220291137695, 'decrypt_mode_distributed': 1.0, 'server_update_ms': 0.0, 'encrypted_compute_ms': 1264.2076015472412, 'upload_bytes': 125829120.0, 'download_bytes': 12582912.0, 'total_bytes': 138412032.0, 'estimated_cipher_ref_bytes': 150994944.0, 'cipher_memory_bytes': 150994944.0, 'key_memory_bytes': 11010048.0, 'secure_memory_bytes': 162004992.0, 'mkhe_round_ms': 1264.2645835876465, 'aggregation_method_id': 2.0, 'agg_server_lr': 1.0, 'average_domain_plaintext': 0.0, 'prune_inputs_enabled': 0.0, 'prune_partial_inputs_enabled': 0.0, 'strategy_applied': 1.0, 'strategy_pending': 0.0, 'strategy_buffer_count': 0.0}
+[92mINFO [0m:      configure_evaluate: Sampled 10 nodes (out of 10)
+[92mINFO [0m:      aggregate_evaluate: Received 10 results and 0 failures
+[92mINFO [0m:      	└──> 联邦评估聚合指标: {'test_loss': 1.4703802403062582, 'accuracy': 0.46730000000000005}
+[92mINFO [0m:      [ROUND 5] 评估: {'accuracy': 0.4706, 'loss': 1.4616016300418708}
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 6/12]
+[92mINFO [0m:      configure_train: Sampled 10 nodes (out of 10)
+[92mINFO [0m:      	└──> 训练聚合指标: {'participant_count': 10, 'input_cipher_count': 88, 'output_cipher_count': 8, 'weight_count': 62006, 'avg_train_loss': 2.957112762451172, 'client_train_ms': 2416.843104362488, 'client_encrypt_ms': 336.55924797058105, 'client_payload_bytes': 1008.0, 'aggregate_ms': 224.945068359375, 'decrypt_ms': 499.73440170288086, 'central_decrypt_ms': 0.0, 'partial_decrypt_ms': 348.0191230773926, 'partial_decrypt_calls': 10.0, 'partial_decrypt_avg_ms': 34.80191230773926, 'final_decrypt_ms': 151.71527862548828, 'decrypt_mode_distributed': 1.0, 'server_update_ms': 0.0, 'encrypted_compute_ms': 724.6794700622559, 'upload_bytes': 125829120.0, 'download_bytes': 12582912.0, 'total_bytes': 138412032.0, 'estimated_cipher_ref_bytes': 150994944.0, 'cipher_memory_bytes': 150994944.0, 'key_memory_bytes': 11010048.0, 'secure_memory_bytes': 162004992.0, 'mkhe_round_ms': 724.7247695922852, 'aggregation_method_id': 2.0, 'agg_server_lr': 1.0, 'average_domain_plaintext': 0.0, 'prune_inputs_enabled': 0.0, 'prune_partial_inputs_enabled': 0.0, 'strategy_applied': 1.0, 'strategy_pending': 0.0, 'strategy_buffer_count': 0.0}
+[92mINFO [0m:      configure_evaluate: Sampled 10 nodes (out of 10)
+[92mINFO [0m:      aggregate_evaluate: Received 10 results and 0 failures
+[92mINFO [0m:      	└──> 联邦评估聚合指标: {'test_loss': 1.414992399327457, 'accuracy': 0.48660000000000003}
+[92mINFO [0m:      [ROUND 6] 评估: {'accuracy': 0.4924, 'loss': 1.4075574331645724}
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 7/12]
+[92mINFO [0m:      configure_train: Sampled 10 nodes (out of 10)
+[92mINFO [0m:      	└──> 训练聚合指标: {'participant_count': 10, 'input_cipher_count': 88, 'output_cipher_count': 8, 'weight_count': 62006, 'avg_train_loss': 2.845497833251953, 'client_train_ms': 2362.393641471863, 'client_encrypt_ms': 381.30013942718506, 'client_payload_bytes': 1008.0, 'aggregate_ms': 189.16678428649902, 'decrypt_ms': 457.5645923614502, 'central_decrypt_ms': 0.0, 'partial_decrypt_ms': 306.6222667694092, 'partial_decrypt_calls': 10.0, 'partial_decrypt_avg_ms': 30.662226676940918, 'final_decrypt_ms': 150.94232559204102, 'decrypt_mode_distributed': 1.0, 'server_update_ms': 0.0, 'encrypted_compute_ms': 646.7313766479492, 'upload_bytes': 125829120.0, 'download_bytes': 12582912.0, 'total_bytes': 138412032.0, 'estimated_cipher_ref_bytes': 150994944.0, 'cipher_memory_bytes': 150994944.0, 'key_memory_bytes': 11010048.0, 'secure_memory_bytes': 162004992.0, 'mkhe_round_ms': 646.7843055725098, 'aggregation_method_id': 2.0, 'agg_server_lr': 1.0, 'average_domain_plaintext': 0.0, 'prune_inputs_enabled': 0.0, 'prune_partial_inputs_enabled': 0.0, 'strategy_applied': 1.0, 'strategy_pending': 0.0, 'strategy_buffer_count': 0.0}
+[92mINFO [0m:      configure_evaluate: Sampled 10 nodes (out of 10)
+[92mINFO [0m:      aggregate_evaluate: Received 10 results and 0 failures
+[92mINFO [0m:      	└──> 联邦评估聚合指标: {'test_loss': 1.372899206541479, 'accuracy': 0.5063000000000001}
+[92mINFO [0m:      [ROUND 7] 评估: {'accuracy': 0.5095, 'loss': 1.3637091177928298}
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 8/12]
+[92mINFO [0m:      configure_train: Sampled 10 nodes (out of 10)
+[92mINFO [0m:      	└──> 训练聚合指标: {'participant_count': 10, 'input_cipher_count': 88, 'output_cipher_count': 8, 'weight_count': 62006, 'avg_train_loss': 2.7529761006832123, 'client_train_ms': 2375.3726959228516, 'client_encrypt_ms': 436.78882122039795, 'client_payload_bytes': 1008.0, 'aggregate_ms': 285.20965576171875, 'decrypt_ms': 562.4978542327881, 'central_decrypt_ms': 0.0, 'partial_decrypt_ms': 398.55122566223145, 'partial_decrypt_calls': 10.0, 'partial_decrypt_avg_ms': 39.855122566223145, 'final_decrypt_ms': 163.94662857055664, 'decrypt_mode_distributed': 1.0, 'server_update_ms': 0.0, 'encrypted_compute_ms': 847.7075099945068, 'upload_bytes': 125829120.0, 'download_bytes': 12582912.0, 'total_bytes': 138412032.0, 'estimated_cipher_ref_bytes': 150994944.0, 'cipher_memory_bytes': 150994944.0, 'key_memory_bytes': 11010048.0, 'secure_memory_bytes': 162004992.0, 'mkhe_round_ms': 847.7659225463867, 'aggregation_method_id': 2.0, 'agg_server_lr': 1.0, 'average_domain_plaintext': 0.0, 'prune_inputs_enabled': 0.0, 'prune_partial_inputs_enabled': 0.0, 'strategy_applied': 1.0, 'strategy_pending': 0.0, 'strategy_buffer_count': 0.0}
+[92mINFO [0m:      configure_evaluate: Sampled 10 nodes (out of 10)
+[92mINFO [0m:      aggregate_evaluate: Received 10 results and 0 failures
+[92mINFO [0m:      	└──> 联邦评估聚合指标: {'test_loss': 1.3384134786203503, 'accuracy': 0.523}
+[92mINFO [0m:      [ROUND 8] 评估: {'accuracy': 0.5268, 'loss': 1.3288603568378883}
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 9/12]
+[92mINFO [0m:      configure_train: Sampled 10 nodes (out of 10)
+[92mINFO [0m:      	└──> 训练聚合指标: {'participant_count': 10, 'input_cipher_count': 88, 'output_cipher_count': 8, 'weight_count': 62006, 'avg_train_loss': 2.6673954001426696, 'client_train_ms': 2384.0264797210693, 'client_encrypt_ms': 373.2402563095093, 'client_payload_bytes': 1008.0, 'aggregate_ms': 345.45445442199707, 'decrypt_ms': 529.5929908752441, 'central_decrypt_ms': 0.0, 'partial_decrypt_ms': 377.7134418487549, 'partial_decrypt_calls': 10.0, 'partial_decrypt_avg_ms': 37.77134418487549, 'final_decrypt_ms': 151.87954902648926, 'decrypt_mode_distributed': 1.0, 'server_update_ms': 0.0, 'encrypted_compute_ms': 875.0474452972412, 'upload_bytes': 125829120.0, 'download_bytes': 12582912.0, 'total_bytes': 138412032.0, 'estimated_cipher_ref_bytes': 150994944.0, 'cipher_memory_bytes': 150994944.0, 'key_memory_bytes': 11010048.0, 'secure_memory_bytes': 162004992.0, 'mkhe_round_ms': 875.0956058502197, 'aggregation_method_id': 2.0, 'agg_server_lr': 1.0, 'average_domain_plaintext': 0.0, 'prune_inputs_enabled': 0.0, 'prune_partial_inputs_enabled': 0.0, 'strategy_applied': 1.0, 'strategy_pending': 0.0, 'strategy_buffer_count': 0.0}
+[92mINFO [0m:      configure_evaluate: Sampled 10 nodes (out of 10)
+[92mINFO [0m:      aggregate_evaluate: Received 10 results and 0 failures
+[92mINFO [0m:      	└──> 联邦评估聚合指标: {'test_loss': 1.301978640817106, 'accuracy': 0.5341}
+[92mINFO [0m:      [ROUND 9] 评估: {'accuracy': 0.5336, 'loss': 1.2970232722125477}
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 10/12]
+[92mINFO [0m:      configure_train: Sampled 10 nodes (out of 10)
+[92mINFO [0m:      	└──> 训练聚合指标: {'participant_count': 10, 'input_cipher_count': 88, 'output_cipher_count': 8, 'weight_count': 62006, 'avg_train_loss': 2.5836606385707857, 'client_train_ms': 2375.339460372925, 'client_encrypt_ms': 378.60398292541504, 'client_payload_bytes': 1009.0, 'aggregate_ms': 179.121732711792, 'decrypt_ms': 463.7186527252197, 'central_decrypt_ms': 0.0, 'partial_decrypt_ms': 310.5185031890869, 'partial_decrypt_calls': 10.0, 'partial_decrypt_avg_ms': 31.05185031890869, 'final_decrypt_ms': 153.2001495361328, 'decrypt_mode_distributed': 1.0, 'server_update_ms': 0.0, 'encrypted_compute_ms': 642.8403854370117, 'upload_bytes': 125829120.0, 'download_bytes': 12582912.0, 'total_bytes': 138412032.0, 'estimated_cipher_ref_bytes': 150994944.0, 'cipher_memory_bytes': 150994944.0, 'key_memory_bytes': 11010048.0, 'secure_memory_bytes': 162004992.0, 'mkhe_round_ms': 642.8868770599365, 'aggregation_method_id': 2.0, 'agg_server_lr': 1.0, 'average_domain_plaintext': 0.0, 'prune_inputs_enabled': 0.0, 'prune_partial_inputs_enabled': 0.0, 'strategy_applied': 1.0, 'strategy_pending': 0.0, 'strategy_buffer_count': 0.0}
+[92mINFO [0m:      configure_evaluate: Sampled 10 nodes (out of 10)
+[92mINFO [0m:      aggregate_evaluate: Received 10 results and 0 failures
+[92mINFO [0m:      	└──> 联邦评估聚合指标: {'test_loss': 1.2656248450279235, 'accuracy': 0.5522}
+[92mINFO [0m:      [ROUND 10] 评估: {'accuracy': 0.5549, 'loss': 1.2616243226618706}
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 11/12]
+[92mINFO [0m:      configure_train: Sampled 10 nodes (out of 10)
+[92mINFO [0m:      	└──> 训练聚合指标: {'participant_count': 10, 'input_cipher_count': 88, 'output_cipher_count': 8, 'weight_count': 62006, 'avg_train_loss': 2.5095036027908324, 'client_train_ms': 2396.7310190200806, 'client_encrypt_ms': 448.1438398361206, 'client_payload_bytes': 1009.0, 'aggregate_ms': 174.93224143981934, 'decrypt_ms': 448.7183094024658, 'central_decrypt_ms': 0.0, 'partial_decrypt_ms': 295.806884765625, 'partial_decrypt_calls': 10.0, 'partial_decrypt_avg_ms': 29.5806884765625, 'final_decrypt_ms': 152.91142463684082, 'decrypt_mode_distributed': 1.0, 'server_update_ms': 0.0, 'encrypted_compute_ms': 623.6505508422852, 'upload_bytes': 125829120.0, 'download_bytes': 12582912.0, 'total_bytes': 138412032.0, 'estimated_cipher_ref_bytes': 150994944.0, 'cipher_memory_bytes': 150994944.0, 'key_memory_bytes': 11010048.0, 'secure_memory_bytes': 162004992.0, 'mkhe_round_ms': 623.690128326416, 'aggregation_method_id': 2.0, 'agg_server_lr': 1.0, 'average_domain_plaintext': 0.0, 'prune_inputs_enabled': 0.0, 'prune_partial_inputs_enabled': 0.0, 'strategy_applied': 1.0, 'strategy_pending': 0.0, 'strategy_buffer_count': 0.0}
+[92mINFO [0m:      configure_evaluate: Sampled 10 nodes (out of 10)
+[92mINFO [0m:      aggregate_evaluate: Received 10 results and 0 failures
+[92mINFO [0m:      	└──> 联邦评估聚合指标: {'test_loss': 1.2431402744725346, 'accuracy': 0.5587000000000001}
+[92mINFO [0m:      [ROUND 11] 评估: {'accuracy': 0.5591, 'loss': 1.2386774096307875}
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 12/12]
+[92mINFO [0m:      configure_train: Sampled 10 nodes (out of 10)
+[92mINFO [0m:      	└──> 训练聚合指标: {'participant_count': 10, 'input_cipher_count': 88, 'output_cipher_count': 8, 'weight_count': 62006, 'avg_train_loss': 2.4362791192531588, 'client_train_ms': 2438.1465673446655, 'client_encrypt_ms': 337.36207485198975, 'client_payload_bytes': 1009.0, 'aggregate_ms': 188.76051902770996, 'decrypt_ms': 451.8134593963623, 'central_decrypt_ms': 0.0, 'partial_decrypt_ms': 301.01823806762695, 'partial_decrypt_calls': 10.0, 'partial_decrypt_avg_ms': 30.101823806762695, 'final_decrypt_ms': 150.79522132873535, 'decrypt_mode_distributed': 1.0, 'server_update_ms': 0.0, 'encrypted_compute_ms': 640.5739784240723, 'upload_bytes': 125829120.0, 'download_bytes': 12582912.0, 'total_bytes': 138412032.0, 'estimated_cipher_ref_bytes': 150994944.0, 'cipher_memory_bytes': 150994944.0, 'key_memory_bytes': 11010048.0, 'secure_memory_bytes': 162004992.0, 'mkhe_round_ms': 640.6221389770508, 'aggregation_method_id': 2.0, 'agg_server_lr': 1.0, 'average_domain_plaintext': 0.0, 'prune_inputs_enabled': 0.0, 'prune_partial_inputs_enabled': 0.0, 'strategy_applied': 1.0, 'strategy_pending': 0.0, 'strategy_buffer_count': 0.0}
+[92mINFO [0m:      configure_evaluate: Sampled 10 nodes (out of 10)
+[92mINFO [0m:      aggregate_evaluate: Received 10 results and 0 failures
+[92mINFO [0m:      	└──> 联邦评估聚合指标: {'test_loss': 1.2230482265353204, 'accuracy': 0.5628}
+[92mINFO [0m:      [ROUND 12] 评估: {'accuracy': 0.5702, 'loss': 1.2171425925025456}
+[92mINFO [0m:      MKHEFedAvg 执行完成，用时 132.98s
+[92mINFO [0m:      
+[92mINFO [0m:      最终结果汇总:
+[92mINFO [0m:      
+[92mINFO [0m:      	Global Arrays:
+[92mINFO [0m:      		ArrayRecord (0.238 MB)
+[92mINFO [0m:      	
+[92mINFO [0m:      	Aggregated ClientApp-side Train Metrics:
+[92mINFO [0m:      	{ 1: { 'agg_server_lr': '1.0000e+00',
+[92mINFO [0m:      	       'aggregate_ms': '3.0169e+02',
+[92mINFO [0m:      	       'aggregation_method_id': '2.0000e+00',
+[92mINFO [0m:      	       'average_domain_plaintext': '0.0000e+00',
+[92mINFO [0m:      	       'avg_train_loss': '4.5432e+00',
+[92mINFO [0m:      	       'central_decrypt_ms': '0.0000e+00',
+[92mINFO [0m:      	       'cipher_memory_bytes': '1.5099e+08',
+[92mINFO [0m:      	       'client_encrypt_ms': '2.8221e+02',
+[92mINFO [0m:      	       'client_payload_bytes': '1.0080e+03',
+[92mINFO [0m:      	       'client_train_ms': '2.4144e+03',
+[92mINFO [0m:      	       'decrypt_mode_distributed': '1.0000e+00',
+[92mINFO [0m:      	       'decrypt_ms': '5.5484e+02',
+[92mINFO [0m:      	       'download_bytes': '1.2583e+07',
+[92mINFO [0m:      	       'encrypted_compute_ms': '8.5653e+02',
+[92mINFO [0m:      	       'estimated_cipher_ref_bytes': '1.5099e+08',
+[92mINFO [0m:      	       'final_decrypt_ms': '1.7642e+02',
+[92mINFO [0m:      	       'input_cipher_count': '88',
+[92mINFO [0m:      	       'key_memory_bytes': '1.1010e+07',
+[92mINFO [0m:      	       'mkhe_round_ms': '8.5658e+02',
+[92mINFO [0m:      	       'output_cipher_count': '8',
+[92mINFO [0m:      	       'partial_decrypt_avg_ms': '3.7843e+01',
+[92mINFO [0m:      	       'partial_decrypt_calls': '1.0000e+01',
+[92mINFO [0m:      	       'partial_decrypt_ms': '3.7843e+02',
+[92mINFO [0m:      	       'participant_count': '10',
+[92mINFO [0m:      	       'prune_inputs_enabled': '0.0000e+00',
+[92mINFO [0m:      	       'prune_partial_inputs_enabled': '0.0000e+00',
+[92mINFO [0m:      	       'secure_memory_bytes': '1.6200e+08',
+[92mINFO [0m:      	       'server_update_ms': '0.0000e+00',
+[92mINFO [0m:      	       'strategy_applied': '1.0000e+00',
+[92mINFO [0m:      	       'strategy_buffer_count': '0.0000e+00',
+[92mINFO [0m:      	       'strategy_pending': '0.0000e+00',
+[92mINFO [0m:      	       'total_bytes': '1.3841e+08',
+[92mINFO [0m:      	       'upload_bytes': '1.2583e+08',
+[92mINFO [0m:      	       'weight_count': '62006'},
+[92mINFO [0m:      	  2: { 'agg_server_lr': '1.0000e+00',
+[92mINFO [0m:      	       'aggregate_ms': '3.4678e+02',
+[92mINFO [0m:      	       'aggregation_method_id': '2.0000e+00',
+[92mINFO [0m:      	       'average_domain_plaintext': '0.0000e+00',
+[92mINFO [0m:      	       'avg_train_loss': '3.9965e+00',
+[92mINFO [0m:      	       'central_decrypt_ms': '0.0000e+00',
+[92mINFO [0m:      	       'cipher_memory_bytes': '1.5099e+08',
+[92mINFO [0m:      	       'client_encrypt_ms': '3.6033e+02',
+[92mINFO [0m:      	       'client_payload_bytes': '1.0080e+03',
+[92mINFO [0m:      	       'client_train_ms': '2.3222e+03',
+[92mINFO [0m:      	       'decrypt_mode_distributed': '1.0000e+00',
+[92mINFO [0m:      	       'decrypt_ms': '5.6027e+02',
+[92mINFO [0m:      	       'download_bytes': '1.2583e+07',
+[92mINFO [0m:      	       'encrypted_compute_ms': '9.0705e+02',
+[92mINFO [0m:      	       'estimated_cipher_ref_bytes': '1.5099e+08',
+[92mINFO [0m:      	       'final_decrypt_ms': '1.6558e+02',
+[92mINFO [0m:      	       'input_cipher_count': '88',
+[92mINFO [0m:      	       'key_memory_bytes': '1.1010e+07',
+[92mINFO [0m:      	       'mkhe_round_ms': '9.0709e+02',
+[92mINFO [0m:      	       'output_cipher_count': '8',
+[92mINFO [0m:      	       'partial_decrypt_avg_ms': '3.9469e+01',
+[92mINFO [0m:      	       'partial_decrypt_calls': '1.0000e+01',
+[92mINFO [0m:      	       'partial_decrypt_ms': '3.9469e+02',
+[92mINFO [0m:      	       'participant_count': '10',
+[92mINFO [0m:      	       'prune_inputs_enabled': '0.0000e+00',
+[92mINFO [0m:      	       'prune_partial_inputs_enabled': '0.0000e+00',
+[92mINFO [0m:      	       'secure_memory_bytes': '1.6200e+08',
+[92mINFO [0m:      	       'server_update_ms': '0.0000e+00',
+[92mINFO [0m:      	       'strategy_applied': '1.0000e+00',
+[92mINFO [0m:      	       'strategy_buffer_count': '0.0000e+00',
+[92mINFO [0m:      	       'strategy_pending': '0.0000e+00',
+[92mINFO [0m:      	       'total_bytes': '1.3841e+08',
+[92mINFO [0m:      	       'upload_bytes': '1.2583e+08',
+[92mINFO [0m:      	       'weight_count': '62006'},
+[92mINFO [0m:      	  3: { 'agg_server_lr': '1.0000e+00',
+[92mINFO [0m:      	       'aggregate_ms': '3.0517e+02',
+[92mINFO [0m:      	       'aggregation_method_id': '2.0000e+00',
+[92mINFO [0m:      	       'average_domain_plaintext': '0.0000e+00',
+[92mINFO [0m:      	       'avg_train_loss': '3.6013e+00',
+[92mINFO [0m:      	       'central_decrypt_ms': '0.0000e+00',
+[92mINFO [0m:      	       'cipher_memory_bytes': '1.5099e+08',
+[92mINFO [0m:      	       'client_encrypt_ms': '3.3557e+02',
+[92mINFO [0m:      	       'client_payload_bytes': '1.0080e+03',
+[92mINFO [0m:      	       'client_train_ms': '2.3869e+03',
+[92mINFO [0m:      	       'decrypt_mode_distributed': '1.0000e+00',
+[92mINFO [0m:      	       'decrypt_ms': '4.7193e+02',
+[92mINFO [0m:      	       'download_bytes': '1.2583e+07',
+[92mINFO [0m:      	       'encrypted_compute_ms': '7.7710e+02',
+[92mINFO [0m:      	       'estimated_cipher_ref_bytes': '1.5099e+08',
+[92mINFO [0m:      	       'final_decrypt_ms': '1.5024e+02',
+[92mINFO [0m:      	       'input_cipher_count': '88',
+[92mINFO [0m:      	       'key_memory_bytes': '1.1010e+07',
+[92mINFO [0m:      	       'mkhe_round_ms': '7.7714e+02',
+[92mINFO [0m:      	       'output_cipher_count': '8',
+[92mINFO [0m:      	       'partial_decrypt_avg_ms': '3.2169e+01',
+[92mINFO [0m:      	       'partial_decrypt_calls': '1.0000e+01',
+[92mINFO [0m:      	       'partial_decrypt_ms': '3.2169e+02',
+[92mINFO [0m:      	       'participant_count': '10',
+[92mINFO [0m:      	       'prune_inputs_enabled': '0.0000e+00',
+[92mINFO [0m:      	       'prune_partial_inputs_enabled': '0.0000e+00',
+[92mINFO [0m:      	       'secure_memory_bytes': '1.6200e+08',
+[92mINFO [0m:      	       'server_update_ms': '0.0000e+00',
+[92mINFO [0m:      	       'strategy_applied': '1.0000e+00',
+[92mINFO [0m:      	       'strategy_buffer_count': '0.0000e+00',
+[92mINFO [0m:      	       'strategy_pending': '0.0000e+00',
+[92mINFO [0m:      	       'total_bytes': '1.3841e+08',
+[92mINFO [0m:      	       'upload_bytes': '1.2583e+08',
+[92mINFO [0m:      	       'weight_count': '62006'},
+[92mINFO [0m:      	  4: { 'agg_server_lr': '1.0000e+00',
+[92mINFO [0m:      	       'aggregate_ms': '2.0251e+02',
+[92mINFO [0m:      	       'aggregation_method_id': '2.0000e+00',
+[92mINFO [0m:      	       'average_domain_plaintext': '0.0000e+00',
+[92mINFO [0m:      	       'avg_train_loss': '3.2907e+00',
+[92mINFO [0m:      	       'central_decrypt_ms': '0.0000e+00',
+[92mINFO [0m:      	       'cipher_memory_bytes': '1.5099e+08',
+[92mINFO [0m:      	       'client_encrypt_ms': '2.5965e+02',
+[92mINFO [0m:      	       'client_payload_bytes': '1.0080e+03',
+[92mINFO [0m:      	       'client_train_ms': '2.3732e+03',
+[92mINFO [0m:      	       'decrypt_mode_distributed': '1.0000e+00',
+[92mINFO [0m:      	       'decrypt_ms': '4.6322e+02',
+[92mINFO [0m:      	       'download_bytes': '1.2583e+07',
+[92mINFO [0m:      	       'encrypted_compute_ms': '6.6573e+02',
+[92mINFO [0m:      	       'estimated_cipher_ref_bytes': '1.5099e+08',
+[92mINFO [0m:      	       'final_decrypt_ms': '1.4909e+02',
+[92mINFO [0m:      	       'input_cipher_count': '88',
+[92mINFO [0m:      	       'key_memory_bytes': '1.1010e+07',
+[92mINFO [0m:      	       'mkhe_round_ms': '6.6579e+02',
+[92mINFO [0m:      	       'output_cipher_count': '8',
+[92mINFO [0m:      	       'partial_decrypt_avg_ms': '3.1413e+01',
+[92mINFO [0m:      	       'partial_decrypt_calls': '1.0000e+01',
+[92mINFO [0m:      	       'partial_decrypt_ms': '3.1413e+02',
+[92mINFO [0m:      	       'participant_count': '10',
+[92mINFO [0m:      	       'prune_inputs_enabled': '0.0000e+00',
+[92mINFO [0m:      	       'prune_partial_inputs_enabled': '0.0000e+00',
+[92mINFO [0m:      	       'secure_memory_bytes': '1.6200e+08',
+[92mINFO [0m:      	       'server_update_ms': '0.0000e+00',
+[92mINFO [0m:      	       'strategy_applied': '1.0000e+00',
+[92mINFO [0m:      	       'strategy_buffer_count': '0.0000e+00',
+[92mINFO [0m:      	       'strategy_pending': '0.0000e+00',
+[92mINFO [0m:      	       'total_bytes': '1.3841e+08',
+[92mINFO [0m:      	       'upload_bytes': '1.2583e+08',
+[92mINFO [0m:      	       'weight_count': '62006'},
+[92mINFO [0m:      	  5: { 'agg_server_lr': '1.0000e+00',
+[92mINFO [0m:      	       'aggregate_ms': '5.3502e+02',
+[92mINFO [0m:      	       'aggregation_method_id': '2.0000e+00',
+[92mINFO [0m:      	       'average_domain_plaintext': '0.0000e+00',
+[92mINFO [0m:      	       'avg_train_loss': '3.0950e+00',
+[92mINFO [0m:      	       'central_decrypt_ms': '0.0000e+00',
+[92mINFO [0m:      	       'cipher_memory_bytes': '1.5099e+08',
+[92mINFO [0m:      	       'client_encrypt_ms': '3.6299e+02',
+[92mINFO [0m:      	       'client_payload_bytes': '1.0080e+03',
+[92mINFO [0m:      	       'client_train_ms': '2.4064e+03',
+[92mINFO [0m:      	       'decrypt_mode_distributed': '1.0000e+00',
+[92mINFO [0m:      	       'decrypt_ms': '7.2918e+02',
+[92mINFO [0m:      	       'download_bytes': '1.2583e+07',
+[92mINFO [0m:      	       'encrypted_compute_ms': '1.2642e+03',
+[92mINFO [0m:      	       'estimated_cipher_ref_bytes': '1.5099e+08',
+[92mINFO [0m:      	       'final_decrypt_ms': '1.9158e+02',
+[92mINFO [0m:      	       'input_cipher_count': '88',
+[92mINFO [0m:      	       'key_memory_bytes': '1.1010e+07',
+[92mINFO [0m:      	       'mkhe_round_ms': '1.2643e+03',
+[92mINFO [0m:      	       'output_cipher_count': '8',
+[92mINFO [0m:      	       'partial_decrypt_avg_ms': '5.3760e+01',
+[92mINFO [0m:      	       'partial_decrypt_calls': '1.0000e+01',
+[92mINFO [0m:      	       'partial_decrypt_ms': '5.3760e+02',
+[92mINFO [0m:      	       'participant_count': '10',
+[92mINFO [0m:      	       'prune_inputs_enabled': '0.0000e+00',
+[92mINFO [0m:      	       'prune_partial_inputs_enabled': '0.0000e+00',
+[92mINFO [0m:      	       'secure_memory_bytes': '1.6200e+08',
+[92mINFO [0m:      	       'server_update_ms': '0.0000e+00',
+[92mINFO [0m:      	       'strategy_applied': '1.0000e+00',
+[92mINFO [0m:      	       'strategy_buffer_count': '0.0000e+00',
+[92mINFO [0m:      	       'strategy_pending': '0.0000e+00',
+[92mINFO [0m:      	       'total_bytes': '1.3841e+08',
+[92mINFO [0m:      	       'upload_bytes': '1.2583e+08',
+[92mINFO [0m:      	       'weight_count': '62006'},
+[92mINFO [0m:      	  6: { 'agg_server_lr': '1.0000e+00',
+[92mINFO [0m:      	       'aggregate_ms': '2.2495e+02',
+[92mINFO [0m:      	       'aggregation_method_id': '2.0000e+00',
+[92mINFO [0m:      	       'average_domain_plaintext': '0.0000e+00',
+[92mINFO [0m:      	       'avg_train_loss': '2.9571e+00',
+[92mINFO [0m:      	       'central_decrypt_ms': '0.0000e+00',
+[92mINFO [0m:      	       'cipher_memory_bytes': '1.5099e+08',
+[92mINFO [0m:      	       'client_encrypt_ms': '3.3656e+02',
+[92mINFO [0m:      	       'client_payload_bytes': '1.0080e+03',
+[92mINFO [0m:      	       'client_train_ms': '2.4168e+03',
+[92mINFO [0m:      	       'decrypt_mode_distributed': '1.0000e+00',
+[92mINFO [0m:      	       'decrypt_ms': '4.9973e+02',
+[92mINFO [0m:      	       'download_bytes': '1.2583e+07',
+[92mINFO [0m:      	       'encrypted_compute_ms': '7.2468e+02',
+[92mINFO [0m:      	       'estimated_cipher_ref_bytes': '1.5099e+08',
+[92mINFO [0m:      	       'final_decrypt_ms': '1.5172e+02',
+[92mINFO [0m:      	       'input_cipher_count': '88',
+[92mINFO [0m:      	       'key_memory_bytes': '1.1010e+07',
+[92mINFO [0m:      	       'mkhe_round_ms': '7.2472e+02',
+[92mINFO [0m:      	       'output_cipher_count': '8',
+[92mINFO [0m:      	       'partial_decrypt_avg_ms': '3.4802e+01',
+[92mINFO [0m:      	       'partial_decrypt_calls': '1.0000e+01',
+[92mINFO [0m:      	       'partial_decrypt_ms': '3.4802e+02',
+[92mINFO [0m:      	       'participant_count': '10',
+[92mINFO [0m:      	       'prune_inputs_enabled': '0.0000e+00',
+[92mINFO [0m:      	       'prune_partial_inputs_enabled': '0.0000e+00',
+[92mINFO [0m:      	       'secure_memory_bytes': '1.6200e+08',
+[92mINFO [0m:      	       'server_update_ms': '0.0000e+00',
+[92mINFO [0m:      	       'strategy_applied': '1.0000e+00',
+[92mINFO [0m:      	       'strategy_buffer_count': '0.0000e+00',
+[92mINFO [0m:      	       'strategy_pending': '0.0000e+00',
+[92mINFO [0m:      	       'total_bytes': '1.3841e+08',
+[92mINFO [0m:      	       'upload_bytes': '1.2583e+08',
+[92mINFO [0m:      	       'weight_count': '62006'},
+[92mINFO [0m:      	  7: { 'agg_server_lr': '1.0000e+00',
+[92mINFO [0m:      	       'aggregate_ms': '1.8917e+02',
+[92mINFO [0m:      	       'aggregation_method_id': '2.0000e+00',
+[92mINFO [0m:      	       'average_domain_plaintext': '0.0000e+00',
+[92mINFO [0m:      	       'avg_train_loss': '2.8455e+00',
+[92mINFO [0m:      	       'central_decrypt_ms': '0.0000e+00',
+[92mINFO [0m:      	       'cipher_memory_bytes': '1.5099e+08',
+[92mINFO [0m:      	       'client_encrypt_ms': '3.8130e+02',
+[92mINFO [0m:      	       'client_payload_bytes': '1.0080e+03',
+[92mINFO [0m:      	       'client_train_ms': '2.3624e+03',
+[92mINFO [0m:      	       'decrypt_mode_distributed': '1.0000e+00',
+[92mINFO [0m:      	       'decrypt_ms': '4.5756e+02',
+[92mINFO [0m:      	       'download_bytes': '1.2583e+07',
+[92mINFO [0m:      	       'encrypted_compute_ms': '6.4673e+02',
+[92mINFO [0m:      	       'estimated_cipher_ref_bytes': '1.5099e+08',
+[92mINFO [0m:      	       'final_decrypt_ms': '1.5094e+02',
+[92mINFO [0m:      	       'input_cipher_count': '88',
+[92mINFO [0m:      	       'key_memory_bytes': '1.1010e+07',
+[92mINFO [0m:      	       'mkhe_round_ms': '6.4678e+02',
+[92mINFO [0m:      	       'output_cipher_count': '8',
+[92mINFO [0m:      	       'partial_decrypt_avg_ms': '3.0662e+01',
+[92mINFO [0m:      	       'partial_decrypt_calls': '1.0000e+01',
+[92mINFO [0m:      	       'partial_decrypt_ms': '3.0662e+02',
+[92mINFO [0m:      	       'participant_count': '10',
+[92mINFO [0m:      	       'prune_inputs_enabled': '0.0000e+00',
+[92mINFO [0m:      	       'prune_partial_inputs_enabled': '0.0000e+00',
+[92mINFO [0m:      	       'secure_memory_bytes': '1.6200e+08',
+[92mINFO [0m:      	       'server_update_ms': '0.0000e+00',
+[92mINFO [0m:      	       'strategy_applied': '1.0000e+00',
+[92mINFO [0m:      	       'strategy_buffer_count': '0.0000e+00',
+[92mINFO [0m:      	       'strategy_pending': '0.0000e+00',
+[92mINFO [0m:      	       'total_bytes': '1.3841e+08',
+[92mINFO [0m:      	       'upload_bytes': '1.2583e+08',
+[92mINFO [0m:      	       'weight_count': '62006'},
+[92mINFO [0m:      	  8: { 'agg_server_lr': '1.0000e+00',
+[92mINFO [0m:      	       'aggregate_ms': '2.8521e+02',
+[92mINFO [0m:      	       'aggregation_method_id': '2.0000e+00',
+[92mINFO [0m:      	       'average_domain_plaintext': '0.0000e+00',
+[92mINFO [0m:      	       'avg_train_loss': '2.7530e+00',
+[92mINFO [0m:      	       'central_decrypt_ms': '0.0000e+00',
+[92mINFO [0m:      	       'cipher_memory_bytes': '1.5099e+08',
+[92mINFO [0m:      	       'client_encrypt_ms': '4.3679e+02',
+[92mINFO [0m:      	       'client_payload_bytes': '1.0080e+03',
+[92mINFO [0m:      	       'client_train_ms': '2.3754e+03',
+[92mINFO [0m:      	       'decrypt_mode_distributed': '1.0000e+00',
+[92mINFO [0m:      	       'decrypt_ms': '5.6250e+02',
+[92mINFO [0m:      	       'download_bytes': '1.2583e+07',
+[92mINFO [0m:      	       'encrypted_compute_ms': '8.4771e+02',
+[92mINFO [0m:      	       'estimated_cipher_ref_bytes': '1.5099e+08',
+[92mINFO [0m:      	       'final_decrypt_ms': '1.6395e+02',
+[92mINFO [0m:      	       'input_cipher_count': '88',
+[92mINFO [0m:      	       'key_memory_bytes': '1.1010e+07',
+[92mINFO [0m:      	       'mkhe_round_ms': '8.4777e+02',
+[92mINFO [0m:      	       'output_cipher_count': '8',
+[92mINFO [0m:      	       'partial_decrypt_avg_ms': '3.9855e+01',
+[92mINFO [0m:      	       'partial_decrypt_calls': '1.0000e+01',
+[92mINFO [0m:      	       'partial_decrypt_ms': '3.9855e+02',
+[92mINFO [0m:      	       'participant_count': '10',
+[92mINFO [0m:      	       'prune_inputs_enabled': '0.0000e+00',
+[92mINFO [0m:      	       'prune_partial_inputs_enabled': '0.0000e+00',
+[92mINFO [0m:      	       'secure_memory_bytes': '1.6200e+08',
+[92mINFO [0m:      	       'server_update_ms': '0.0000e+00',
+[92mINFO [0m:      	       'strategy_applied': '1.0000e+00',
+[92mINFO [0m:      	       'strategy_buffer_count': '0.0000e+00',
+[92mINFO [0m:      	       'strategy_pending': '0.0000e+00',
+[92mINFO [0m:      	       'total_bytes': '1.3841e+08',
+[92mINFO [0m:      	       'upload_bytes': '1.2583e+08',
+[92mINFO [0m:      	       'weight_count': '62006'},
+[92mINFO [0m:      	  9: { 'agg_server_lr': '1.0000e+00',
+[92mINFO [0m:      	       'aggregate_ms': '3.4545e+02',
+[92mINFO [0m:      	       'aggregation_method_id': '2.0000e+00',
+[92mINFO [0m:      	       'average_domain_plaintext': '0.0000e+00',
+[92mINFO [0m:      	       'avg_train_loss': '2.6674e+00',
+[92mINFO [0m:      	       'central_decrypt_ms': '0.0000e+00',
+[92mINFO [0m:      	       'cipher_memory_bytes': '1.5099e+08',
+[92mINFO [0m:      	       'client_encrypt_ms': '3.7324e+02',
+[92mINFO [0m:      	       'client_payload_bytes': '1.0080e+03',
+[92mINFO [0m:      	       'client_train_ms': '2.3840e+03',
+[92mINFO [0m:      	       'decrypt_mode_distributed': '1.0000e+00',
+[92mINFO [0m:      	       'decrypt_ms': '5.2959e+02',
+[92mINFO [0m:      	       'download_bytes': '1.2583e+07',
+[92mINFO [0m:      	       'encrypted_compute_ms': '8.7505e+02',
+[92mINFO [0m:      	       'estimated_cipher_ref_bytes': '1.5099e+08',
+[92mINFO [0m:      	       'final_decrypt_ms': '1.5188e+02',
+[92mINFO [0m:      	       'input_cipher_count': '88',
+[92mINFO [0m:      	       'key_memory_bytes': '1.1010e+07',
+[92mINFO [0m:      	       'mkhe_round_ms': '8.7510e+02',
+[92mINFO [0m:      	       'output_cipher_count': '8',
+[92mINFO [0m:      	       'partial_decrypt_avg_ms': '3.7771e+01',
+[92mINFO [0m:      	       'partial_decrypt_calls': '1.0000e+01',
+[92mINFO [0m:      	       'partial_decrypt_ms': '3.7771e+02',
+[92mINFO [0m:      	       'participant_count': '10',
+[92mINFO [0m:      	       'prune_inputs_enabled': '0.0000e+00',
+[92mINFO [0m:      	       'prune_partial_inputs_enabled': '0.0000e+00',
+[92mINFO [0m:      	       'secure_memory_bytes': '1.6200e+08',
+[92mINFO [0m:      	       'server_update_ms': '0.0000e+00',
+[92mINFO [0m:      	       'strategy_applied': '1.0000e+00',
+[92mINFO [0m:      	       'strategy_buffer_count': '0.0000e+00',
+[92mINFO [0m:      	       'strategy_pending': '0.0000e+00',
+[92mINFO [0m:      	       'total_bytes': '1.3841e+08',
+[92mINFO [0m:      	       'upload_bytes': '1.2583e+08',
+[92mINFO [0m:      	       'weight_count': '62006'},
+[92mINFO [0m:      	  10: { 'agg_server_lr': '1.0000e+00',
+[92mINFO [0m:      	        'aggregate_ms': '1.7912e+02',
+[92mINFO [0m:      	        'aggregation_method_id': '2.0000e+00',
+[92mINFO [0m:      	        'average_domain_plaintext': '0.0000e+00',
+[92mINFO [0m:      	        'avg_train_loss': '2.5837e+00',
+[92mINFO [0m:      	        'central_decrypt_ms': '0.0000e+00',
+[92mINFO [0m:      	        'cipher_memory_bytes': '1.5099e+08',
+[92mINFO [0m:      	        'client_encrypt_ms': '3.7860e+02',
+[92mINFO [0m:      	        'client_payload_bytes': '1.0090e+03',
+[92mINFO [0m:      	        'client_train_ms': '2.3753e+03',
+[92mINFO [0m:      	        'decrypt_mode_distributed': '1.0000e+00',
+[92mINFO [0m:      	        'decrypt_ms': '4.6372e+02',
+[92mINFO [0m:      	        'download_bytes': '1.2583e+07',
+[92mINFO [0m:      	        'encrypted_compute_ms': '6.4284e+02',
+[92mINFO [0m:      	        'estimated_cipher_ref_bytes': '1.5099e+08',
+[92mINFO [0m:      	        'final_decrypt_ms': '1.5320e+02',
+[92mINFO [0m:      	        'input_cipher_count': '88',
+[92mINFO [0m:      	        'key_memory_bytes': '1.1010e+07',
+[92mINFO [0m:      	        'mkhe_round_ms': '6.4289e+02',
+[92mINFO [0m:      	        'output_cipher_count': '8',
+[92mINFO [0m:      	        'partial_decrypt_avg_ms': '3.1052e+01',
+[92mINFO [0m:      	        'partial_decrypt_calls': '1.0000e+01',
+[92mINFO [0m:      	        'partial_decrypt_ms': '3.1052e+02',
+[92mINFO [0m:      	        'participant_count': '10',
+[92mINFO [0m:      	        'prune_inputs_enabled': '0.0000e+00',
+[92mINFO [0m:      	        'prune_partial_inputs_enabled': '0.0000e+00',
+[92mINFO [0m:      	        'secure_memory_bytes': '1.6200e+08',
+[92mINFO [0m:      	        'server_update_ms': '0.0000e+00',
+[92mINFO [0m:      	        'strategy_applied': '1.0000e+00',
+[92mINFO [0m:      	        'strategy_buffer_count': '0.0000e+00',
+[92mINFO [0m:      	        'strategy_pending': '0.0000e+00',
+[92mINFO [0m:      	        'total_bytes': '1.3841e+08',
+[92mINFO [0m:      	        'upload_bytes': '1.2583e+08',
+[92mINFO [0m:      	        'weight_count': '62006'},
+[92mINFO [0m:      	  11: { 'agg_server_lr': '1.0000e+00',
+[92mINFO [0m:      	        'aggregate_ms': '1.7493e+02',
+[92mINFO [0m:      	        'aggregation_method_id': '2.0000e+00',
+[92mINFO [0m:      	        'average_domain_plaintext': '0.0000e+00',
+[92mINFO [0m:      	        'avg_train_loss': '2.5095e+00',
+[92mINFO [0m:      	        'central_decrypt_ms': '0.0000e+00',
+[92mINFO [0m:      	        'cipher_memory_bytes': '1.5099e+08',
+[92mINFO [0m:      	        'client_encrypt_ms': '4.4814e+02',
+[92mINFO [0m:      	        'client_payload_bytes': '1.0090e+03',
+[92mINFO [0m:      	        'client_train_ms': '2.3967e+03',
+[92mINFO [0m:      	        'decrypt_mode_distributed': '1.0000e+00',
+[92mINFO [0m:      	        'decrypt_ms': '4.4872e+02',
+[92mINFO [0m:      	        'download_bytes': '1.2583e+07',
+[92mINFO [0m:      	        'encrypted_compute_ms': '6.2365e+02',
+[92mINFO [0m:      	        'estimated_cipher_ref_bytes': '1.5099e+08',
+[92mINFO [0m:      	        'final_decrypt_ms': '1.5291e+02',
+[92mINFO [0m:      	        'input_cipher_count': '88',
+[92mINFO [0m:      	        'key_memory_bytes': '1.1010e+07',
+[92mINFO [0m:      	        'mkhe_round_ms': '6.2369e+02',
+[92mINFO [0m:      	        'output_cipher_count': '8',
+[92mINFO [0m:      	        'partial_decrypt_avg_ms': '2.9581e+01',
+[92mINFO [0m:      	        'partial_decrypt_calls': '1.0000e+01',
+[92mINFO [0m:      	        'partial_decrypt_ms': '2.9581e+02',
+[92mINFO [0m:      	        'participant_count': '10',
+[92mINFO [0m:      	        'prune_inputs_enabled': '0.0000e+00',
+[92mINFO [0m:      	        'prune_partial_inputs_enabled': '0.0000e+00',
+[92mINFO [0m:      	        'secure_memory_bytes': '1.6200e+08',
+[92mINFO [0m:      	        'server_update_ms': '0.0000e+00',
+[92mINFO [0m:      	        'strategy_applied': '1.0000e+00',
+[92mINFO [0m:      	        'strategy_buffer_count': '0.0000e+00',
+[92mINFO [0m:      	        'strategy_pending': '0.0000e+00',
+[92mINFO [0m:      	        'total_bytes': '1.3841e+08',
+[92mINFO [0m:      	        'upload_bytes': '1.2583e+08',
+[92mINFO [0m:      	        'weight_count': '62006'},
+[92mINFO [0m:      	  12: { 'agg_server_lr': '1.0000e+00',
+[92mINFO [0m:      	        'aggregate_ms': '1.8876e+02',
+[92mINFO [0m:      	        'aggregation_method_id': '2.0000e+00',
+[92mINFO [0m:      	        'average_domain_plaintext': '0.0000e+00',
+[92mINFO [0m:      	        'avg_train_loss': '2.4363e+00',
+[92mINFO [0m:      	        'central_decrypt_ms': '0.0000e+00',
+[92mINFO [0m:      	        'cipher_memory_bytes': '1.5099e+08',
+[92mINFO [0m:      	        'client_encrypt_ms': '3.3736e+02',
+[92mINFO [0m:      	        'client_payload_bytes': '1.0090e+03',
+[92mINFO [0m:      	        'client_train_ms': '2.4381e+03',
+[92mINFO [0m:      	        'decrypt_mode_distributed': '1.0000e+00',
+[92mINFO [0m:      	        'decrypt_ms': '4.5181e+02',
+[92mINFO [0m:      	        'download_bytes': '1.2583e+07',
+[92mINFO [0m:      	        'encrypted_compute_ms': '6.4057e+02',
+[92mINFO [0m:      	        'estimated_cipher_ref_bytes': '1.5099e+08',
+[92mINFO [0m:      	        'final_decrypt_ms': '1.5080e+02',
+[92mINFO [0m:      	        'input_cipher_count': '88',
+[92mINFO [0m:      	        'key_memory_bytes': '1.1010e+07',
+[92mINFO [0m:      	        'mkhe_round_ms': '6.4062e+02',
+[92mINFO [0m:      	        'output_cipher_count': '8',
+[92mINFO [0m:      	        'partial_decrypt_avg_ms': '3.0102e+01',
+[92mINFO [0m:      	        'partial_decrypt_calls': '1.0000e+01',
+[92mINFO [0m:      	        'partial_decrypt_ms': '3.0102e+02',
+[92mINFO [0m:      	        'participant_count': '10',
+[92mINFO [0m:      	        'prune_inputs_enabled': '0.0000e+00',
+[92mINFO [0m:      	        'prune_partial_inputs_enabled': '0.0000e+00',
+[92mINFO [0m:      	        'secure_memory_bytes': '1.6200e+08',
+[92mINFO [0m:      	        'server_update_ms': '0.0000e+00',
+[92mINFO [0m:      	        'strategy_applied': '1.0000e+00',
+[92mINFO [0m:      	        'strategy_buffer_count': '0.0000e+00',
+[92mINFO [0m:      	        'strategy_pending': '0.0000e+00',
+[92mINFO [0m:      	        'total_bytes': '1.3841e+08',
+[92mINFO [0m:      	        'upload_bytes': '1.2583e+08',
+[92mINFO [0m:      	        'weight_count': '62006'}}
+[92mINFO [0m:      	
+[92mINFO [0m:      	Aggregated ClientApp-side Evaluate Metrics:
+[92mINFO [0m:      	{ 1: {'accuracy': '2.3700e-01', 'test_loss': '2.1214e+00'},
+[92mINFO [0m:      	  2: {'accuracy': '3.2430e-01', 'test_loss': '1.8544e+00'},
+[92mINFO [0m:      	  3: {'accuracy': '3.9490e-01', 'test_loss': '1.6627e+00'},
+[92mINFO [0m:      	  4: {'accuracy': '4.3820e-01', 'test_loss': '1.5341e+00'},
+[92mINFO [0m:      	  5: {'accuracy': '4.6730e-01', 'test_loss': '1.4704e+00'},
+[92mINFO [0m:      	  6: {'accuracy': '4.8660e-01', 'test_loss': '1.4150e+00'},
+[92mINFO [0m:      	  7: {'accuracy': '5.0630e-01', 'test_loss': '1.3729e+00'},
+[92mINFO [0m:      	  8: {'accuracy': '5.2300e-01', 'test_loss': '1.3384e+00'},
+[92mINFO [0m:      	  9: {'accuracy': '5.3410e-01', 'test_loss': '1.3020e+00'},
+[92mINFO [0m:      	  10: {'accuracy': '5.5220e-01', 'test_loss': '1.2656e+00'},
+[92mINFO [0m:      	  11: {'accuracy': '5.5870e-01', 'test_loss': '1.2431e+00'},
+[92mINFO [0m:      	  12: {'accuracy': '5.6280e-01', 'test_loss': '1.2230e+00'}}
+[92mINFO [0m:      	
+[92mINFO [0m:      	ServerApp-side Evaluate Metrics:
+[92mINFO [0m:      	{ 0: {'accuracy': '1.0020e-01', 'loss': '2.3057e+00'},
+[92mINFO [0m:      	  1: {'accuracy': '2.4110e-01', 'loss': '2.1214e+00'},
+[92mINFO [0m:      	  2: {'accuracy': '3.2590e-01', 'loss': '1.8423e+00'},
+[92mINFO [0m:      	  3: {'accuracy': '3.9760e-01', 'loss': '1.6521e+00'},
+[92mINFO [0m:      	  4: {'accuracy': '4.4690e-01', 'loss': '1.5252e+00'},
+[92mINFO [0m:      	  5: {'accuracy': '4.7060e-01', 'loss': '1.4616e+00'},
+[92mINFO [0m:      	  6: {'accuracy': '4.9240e-01', 'loss': '1.4076e+00'},
+[92mINFO [0m:      	  7: {'accuracy': '5.0950e-01', 'loss': '1.3637e+00'},
+[92mINFO [0m:      	  8: {'accuracy': '5.2680e-01', 'loss': '1.3289e+00'},
+[92mINFO [0m:      	  9: {'accuracy': '5.3360e-01', 'loss': '1.2970e+00'},
+[92mINFO [0m:      	  10: {'accuracy': '5.5490e-01', 'loss': '1.2616e+00'},
+[92mINFO [0m:      	  11: {'accuracy': '5.5910e-01', 'loss': '1.2387e+00'},
+[92mINFO [0m:      	  12: {'accuracy': '5.7020e-01', 'loss': '1.2171e+00'}}
+[92mINFO [0m:      
+[92mINFO [0m:      实验追踪已停止: experiment_id=exp-20260417-082031-3c1fd724
+[36m(ClientAppActor pid=369870)[0m [2026-04-17 08:21:04,221 E 369870 370329] core_worker_process.cc:825: Failed to establish connection to the metrics exporter agent. Metrics will not be exported. Exporter agent status: RpcError: Running out of retries to initialize the metrics agent. rpc_code: 14[32m [repeated 8x across cluster][0m
+===== RUN END 2026-04-17 08:22:50 exit=0 =====

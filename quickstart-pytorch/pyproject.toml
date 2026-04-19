@@ -1,0 +1,101 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "quickstart-pytorch"
+version = "1.0.0"
+description = "Federated Learning with PyTorch and Flower (Quickstart Example)"
+license = "Apache-2.0"
+dependencies = [
+    "flwr[simulation]>=1.24.0",
+    "flwr-datasets[vision]>=0.5.0",
+    "torch==2.8.0",
+    "torchvision==0.23.0",
+    "flask>=3.0.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["."]
+
+[tool.flwr.app]
+publisher = "flwrlabs"
+
+[tool.flwr.app.components]
+serverapp = "pytorchexample.server_app:app"
+clientapp = "pytorchexample.client_app:app"
+
+[tool.flwr.app.config]
+num-server-rounds = 12
+fraction-evaluate = 0.5
+local-epochs = 2
+learning-rate = 0.005
+batch-size = 32
+dataset = "cifar10"
+ds = "cifar10"
+datasets = "cifar10,mnist,fashionmnist"
+aggregation-method = "weighted_average"
+strategy = "weighted_average"
+st = "weighted_average"
+aggregation-server-lr = 1.0
+aggregation-momentum-beta = 0.9
+aggregation-accum-steps = 2
+mkhe-backend-url = "http://localhost:8082/api/v1"
+mkhe-logN = 14
+mkhe-param-profile = "compat439"
+mkhe-q-levels = 0
+mkhe-scale-bits = 52
+mkhe-security-bits = 128
+mkhe-average-domain = "ciphertext"
+mkhe-prune-inputs = false
+mkhe-prune-partial-inputs = false
+mkhe-decrypt-mode = "distributed"
+mkhe-enabled = true
+mkhe-client-ids = "client_0,client_1,client_2,client_3,client_4,client_5,client_6,client_7,client_8,client_9"
+mkhe-experiment-enable = true
+mkhe-experiment-id = ""
+mkhe-experiment-name = "mkhe-flower-experiment"
+mkhe-experiment-description = "Flower + MKHE secure aggregation experiment"
+mkhe-experiment-tags = "mkhe,secure-aggregation"
+mkhe-experiment-auto-start = true
+mkhe-experiment-auto-stop = true
+save-best-checkpoints = false
+
+[tool.flwr.federations]
+default = "local-simulation"
+
+[tool.flwr.federations.local-simulation]
+options.num-supernodes = 10
+
+[tool.flwr.federations.local-simulation-10]
+options.num-supernodes = 10
+
+[tool.flwr.federations.local-simulation-20]
+options.num-supernodes = 20
+
+[tool.flwr.federations.local-simulation-30]
+options.num-supernodes = 30
+
+[tool.flwr.federations.local-simulation-40]
+options.num-supernodes = 40
+
+[tool.flwr.federations.local-simulation-50]
+options.num-supernodes = 50
+
+[tool.flwr.federations.local-simulation-100]
+options.num-supernodes = 100
+
+[tool.flwr.federations.local-simulation-1000]
+options.num-supernodes = 1000
+
+[tool.flwr.federations.local-simulation-10000]
+options.num-supernodes = 10000
+
+[tool.flwr.federations.local-simulation-gpu]
+options.num-supernodes = 10
+options.backend.client-resources.num-cpus = 2 # each ClientApp assumes to use 2CPUs
+options.backend.client-resources.num-gpus = 0.2 # at most 5 ClientApp will run in a given GPU
+
+[tool.flwr.federations.supergrid-deployment]
+address = "supergrid.flower.ai"
+enable-account-auth = true

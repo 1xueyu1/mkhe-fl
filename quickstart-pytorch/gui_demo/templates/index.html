@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MKHE Framework Demo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v='20260411-03') }}" />
+  </head>
+  <body class="demo-page">
+    <div class="backdrop"></div>
+    <div class="backdrop-glow glow-left"></div>
+    <div class="backdrop-glow glow-right"></div>
+
+    <header class="site-header">
+      <div>
+        <p class="site-kicker">全同态密码 DEMO 云</p>
+        <h1>MKHE 框架演示</h1>
+        <p class="site-subtitle">客户端方与服务器方多密钥同态联邦训练可视化</p>
+      </div>
+      <div class="header-state">
+        <span class="status-label">Run State</span>
+        <span id="runStatePill" class="status-pill idle">IDLE</span>
+      </div>
+    </header>
+
+    <section class="control-shell">
+      <form id="runForm" class="control-grid">
+        <label>数据集<select id="datasetSelect" name="dataset"></select></label>
+        <label>策略<select id="strategySelect" name="strategy"></select></label>
+        <label>参与方数量<select id="clientsSelect" name="clients"></select></label>
+        <label>运行模式<select id="modeSelect" name="mode"></select></label>
+        <label>轮次数<input id="roundsInput" name="rounds" type="number" min="1" value="12" /></label>
+        <label>Local Epochs<input id="epochsInput" name="local_epochs" type="number" min="1" value="2" /></label>
+        <label>
+          学习率
+          <input id="lrInput" name="learning_rate" type="number" min="0.0001" step="0.0001" value="0.005" />
+        </label>
+        <label>logN<select id="lognSelect" name="log_n"></select></label>
+        <label>解密模式<select id="decryptModeSelect" name="decrypt_mode"></select></label>
+        <label>
+          后端地址
+          <input id="backendInput" name="backend_url" type="text" value="http://127.0.0.1:8082/api/v1" />
+        </label>
+
+        <div class="btn-row">
+          <button id="startBtn" type="submit" class="btn btn-primary">启动演示</button>
+          <button id="stopBtn" type="button" class="btn btn-danger">停止运行</button>
+          <button id="refreshBtn" type="button" class="btn btn-ghost">刷新状态</button>
+        </div>
+      </form>
+
+      <aside class="replay-shell">
+        <div class="replay-head">
+          <h3>离线回放</h3>
+          <span id="replayCount" class="replay-count">0 条</span>
+        </div>
+        <label>历史目录<select id="replaySelect"></select></label>
+        <div class="btn-row">
+          <button id="replayLoadBtn" type="button" class="btn btn-primary">加载回放</button>
+          <button id="replayClearBtn" type="button" class="btn btn-ghost">退出回放</button>
+          <button id="replayRefreshBtn" type="button" class="btn btn-ghost">刷新列表</button>
+        </div>
+        <pre id="replayMeta" class="replay-meta">未选择回放源</pre>
+      </aside>
+
+      <div class="runtime-shell">
+        <div id="progressBadge" class="progress-badge">Round 0 / 0</div>
+        <pre id="commandBox" class="command-box">等待运行...</pre>
+        <div id="messageBox" class="message-box"></div>
+      </div>
+    </section>
+
+    <main class="showcase-shell">
+      <section class="steps-shell split-shell">
+        <div class="section-head">
+          <h2>客户端方</h2>
+          <span>客户端流程与阶段详情</span>
+        </div>
+
+        <div class="split-body">
+          <div class="split-pane pane-flow">
+            <div class="round-toolbar">
+              <button id="roundPrevBtn" type="button" class="mini-btn">上一轮</button>
+              <label>
+                轮次选择
+                <select id="roundSelect"></select>
+              </label>
+              <button id="roundNextBtn" type="button" class="mini-btn">下一轮</button>
+              <span id="roundHint" class="round-hint">暂无轮次数据</span>
+            </div>
+
+            <div id="flowTrack" class="flow-track"></div>
+          </div>
+
+          <section class="inspector-shell split-pane pane-detail">
+            <div class="section-head small">
+              <h3 id="stageTitle">阶段详情</h3>
+              <div class="stage-pill-group">
+                <span id="stageRoundTag" class="stage-tag">R-</span>
+                <span id="stageTag" class="stage-tag">-</span>
+              </div>
+            </div>
+            <p id="stageDesc" class="stage-desc">选择步骤查看客户端侧指标和原始事件。</p>
+            <div id="stageMetrics" class="stage-metrics"></div>
+            <h4>原始事件</h4>
+            <pre id="stageRaw" class="stage-raw">暂无数据</pre>
+          </section>
+        </div>
+      </section>
+
+      <section class="diagram-shell split-shell">
+        <div class="section-head">
+          <h2>服务器方</h2>
+          <span>服务器流程与阶段详情</span>
+        </div>
+
+        <div class="split-body">
+          <div id="frameworkDiagram" class="split-pane pane-flow" aria-label="MKHE service side flow board">
+            <div class="round-toolbar round-toolbar-static">
+              <span class="round-hint">服务器负责接收密文、同态聚合与解密协调</span>
+            </div>
+            <div id="serviceFlowTrack" class="flow-track"></div>
+          </div>
+
+          <section class="inspector-shell split-pane pane-detail">
+            <div class="section-head small">
+              <h3 id="serviceStageTitle">阶段详情</h3>
+              <div class="stage-pill-group">
+                <span id="serviceStageRoundTag" class="stage-tag">R-</span>
+                <span id="serviceStageTag" class="stage-tag">-</span>
+              </div>
+            </div>
+            <p id="serviceStageDesc" class="stage-desc">选择步骤查看服务器侧指标和原始事件。</p>
+            <div id="serviceStageMetrics" class="stage-metrics"></div>
+            <h4>原始事件</h4>
+            <pre id="serviceStageRaw" class="stage-raw">暂无数据</pre>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <details class="telemetry-shell">
+      <summary>运行指标与日志（点击展开）</summary>
+      <div class="kpi-grid">
+        <article class="kpi-card"><h3>Final Accuracy</h3><p id="kpiAcc">-</p></article>
+        <article class="kpi-card"><h3>Final Loss</h3><p id="kpiLoss">-</p></article>
+        <article class="kpi-card"><h3>Avg Aggregate (ms)</h3><p id="kpiAgg">-</p></article>
+        <article class="kpi-card"><h3>Avg Decrypt (ms)</h3><p id="kpiDec">-</p></article>
+        <article class="kpi-card"><h3>Total Comm (MB)</h3><p id="kpiComm">-</p></article>
+        <article class="kpi-card"><h3>Key Memory (MB)</h3><p id="kpiKeyMem">-</p></article>
+      </div>
+
+      <div class="chart-grid">
+        <article class="chart-card">
+          <div class="chart-head">
+            <h3>Round Accuracy & Loss</h3>
+            <div class="trend-group">
+              <span id="trendAcc" class="trend-chip neutral">Accuracy -</span>
+              <span id="trendLoss" class="trend-chip neutral">Loss -</span>
+            </div>
+          </div>
+          <canvas id="accuracyChart"></canvas>
+        </article>
+        <article class="chart-card">
+          <h3>Secure Overhead per Round (Total Scale)</h3>
+          <canvas id="secureChart"></canvas>
+        </article>
+      </div>
+
+      <div class="detail-grid">
+        <article class="detail-card">
+          <h3>密钥管理面板</h3>
+          <table class="meta-table">
+            <tbody>
+              <tr><th>Mode</th><td id="kmMode">-</td></tr>
+              <tr><th>Decrypt Mode</th><td id="kmDecrypt">-</td></tr>
+              <tr><th>logN / slots</th><td id="kmSlots">-</td></tr>
+              <tr><th>Participants</th><td id="kmParticipants">-</td></tr>
+              <tr><th>Registered IDs</th><td id="kmIds">-</td></tr>
+              <tr><th>Estimated Key Memory</th><td id="kmEstimate">-</td></tr>
+              <tr><th>Latest Secure Memory</th><td id="kmSecure">-</td></tr>
+            </tbody>
+          </table>
+        </article>
+
+        <article class="detail-card">
+          <h3>实验事件（最近 15 条）</h3>
+          <div id="eventsBox" class="events-box">暂无事件</div>
+        </article>
+      </div>
+
+      <article class="detail-card log-card">
+        <h3>实时日志</h3>
+        <pre id="logOutput">暂无日志</pre>
+      </article>
+    </details>
+
+    <script src="{{ url_for('static', filename='app.js', v='20260411-03') }}"></script>
+  </body>
+</html>
