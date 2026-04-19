@@ -1,0 +1,12 @@
+# Plot View Index (Line vs Histogram)
+
+| Metric | Line Plot | Histogram |
+|---|---|---|
+| average_domain_avg_final_accuracy | [plot_param_delta_average_domain_avg_final_accuracy.png](plot_param_delta_lines/plot_param_delta_average_domain_avg_final_accuracy.png) | [plot_param_hist_average_domain_avg_final_accuracy.png](plot_param_delta_histograms/plot_param_hist_average_domain_avg_final_accuracy.png) |
+| logN_avg_final_accuracy | [plot_param_delta_logN_avg_final_accuracy.png](plot_param_delta_lines/plot_param_delta_logN_avg_final_accuracy.png) | [plot_param_hist_logN_avg_final_accuracy.png](plot_param_delta_histograms/plot_param_hist_logN_avg_final_accuracy.png) |
+| param_profile_avg_final_accuracy | [plot_param_delta_param_profile_avg_final_accuracy.png](plot_param_delta_lines/plot_param_delta_param_profile_avg_final_accuracy.png) | [plot_param_hist_param_profile_avg_final_accuracy.png](plot_param_delta_histograms/plot_param_hist_param_profile_avg_final_accuracy.png) |
+| prune_inputs_avg_final_accuracy | [plot_param_delta_prune_inputs_avg_final_accuracy.png](plot_param_delta_lines/plot_param_delta_prune_inputs_avg_final_accuracy.png) | [plot_param_hist_prune_inputs_avg_final_accuracy.png](plot_param_delta_histograms/plot_param_hist_prune_inputs_avg_final_accuracy.png) |
+| prune_partial_inputs_avg_final_accuracy | [plot_param_delta_prune_partial_inputs_avg_final_accuracy.png](plot_param_delta_lines/plot_param_delta_prune_partial_inputs_avg_final_accuracy.png) | [plot_param_hist_prune_partial_inputs_avg_final_accuracy.png](plot_param_delta_histograms/plot_param_hist_prune_partial_inputs_avg_final_accuracy.png) |
+| q_levels_avg_final_accuracy | [plot_param_delta_q_levels_avg_final_accuracy.png](plot_param_delta_lines/plot_param_delta_q_levels_avg_final_accuracy.png) | [plot_param_hist_q_levels_avg_final_accuracy.png](plot_param_delta_histograms/plot_param_hist_q_levels_avg_final_accuracy.png) |
+| scale_bits_avg_final_accuracy | [plot_param_delta_scale_bits_avg_final_accuracy.png](plot_param_delta_lines/plot_param_delta_scale_bits_avg_final_accuracy.png) | [plot_param_hist_scale_bits_avg_final_accuracy.png](plot_param_delta_histograms/plot_param_hist_scale_bits_avg_final_accuracy.png) |
+| security_bits_avg_final_accuracy | [plot_param_delta_security_bits_avg_final_accuracy.png](plot_param_delta_lines/plot_param_delta_security_bits_avg_final_accuracy.png) | [plot_param_hist_security_bits_avg_final_accuracy.png](plot_param_delta_histograms/plot_param_hist_security_bits_avg_final_accuracy.png) |
